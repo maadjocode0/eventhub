@@ -1,0 +1,42 @@
+.entete-liste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.entete-liste p {
+  margin: 0.4rem 0 0;
+  color: var(--texte-secondaire);
+}
+
+.entete-liste .favoris {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: #ece9ff;
+  color: var(--secondaire);
+  font-weight: 600;
+}
+
+/* Autant de colonnes que la largeur le permet, sans media query. */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 1.5rem;
+}
+
+.vide {
+  grid-column: 1 / -1;
+  padding: 3rem 1rem;
+  border-radius: var(--rayon);
+  background: var(--surface);
+  text-align: center;
+}

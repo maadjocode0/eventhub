@@ -7,12 +7,15 @@
   --surface: #ffffff;
   --texte: #20243a;
   --texte-discret: #858ba3;
+  --texte-secondaire: #5d6380; /* plus foncé que le discret : lisible en petit texte */
+  --bordure: #e4e6ef;
   --succes: #00b894;
   --avertissement: #fdcb6e;
   --danger: #ff7675;
 
   --rayon: 14px;
   --ombre: 0 4px 18px rgb(32 36 58 / 8%);
+  --ombre-forte: 0 10px 28px rgb(32 36 58 / 14%);
 }
 
 * {
@@ -23,7 +26,12 @@ body {
   margin: 0;
   background: var(--fond);
   color: var(--texte);
-  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  font-family:
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    Roboto,
+    sans-serif;
   line-height: 1.5;
 }
 

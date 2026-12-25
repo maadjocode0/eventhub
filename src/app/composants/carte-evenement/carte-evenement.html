@@ -1,0 +1,48 @@
+<article class="carte" [class.terminee]="estTermine()">
+  <div class="haut">
+    <app-badge-categorie [categorie]="evenement().categorie" />
+    @if (estTermine()) {
+      <span class="mention">Terminé</span>
+    }
+  </div>
+
+  <div class="titre">
+    <!-- Petit calendrier décoratif : la date complète est écrite plus bas. -->
+    <div class="calendrier" aria-hidden="true">
+      <strong>{{ evenement().date | date: 'd' }}</strong>
+      <span>{{ evenement().date | date: 'MMM' }}</span>
+    </div>
+    <div>
+      <h2>
+        <a [routerLink]="['/evenements', evenement().id]">{{ evenement().titre }}</a>
+      </h2>
+      <p class="club">{{ evenement().club }}</p>
+    </div>
+  </div>
+
+  <dl>
+    <div>
+      <dt>Date</dt>
+      <dd>{{ evenement().date | date: 'EEE d MMM y, HH:mm' }}</dd>
+    </div>
+    <div>
+      <dt>Lieu</dt>
+      <dd>{{ evenement().lieu }}</dd>
+    </div>
+  </dl>
+
+  <div class="bas">
+    <span class="prix" [class.gratuit]="evenement().gratuit">
+      {{ evenement().gratuit ? 'Gratuit' : 'Payant' }}
+    </span>
+    <button
+      type="button"
+      class="favori"
+      [class.actif]="estFavori()"
+      (click)="favoriClique.emit(evenement().id)"
+    >
+      <span aria-hidden="true">{{ estFavori() ? '♥' : '♡' }}</span>
+      {{ estFavori() ? 'Retirer des favoris' : 'Ajouter aux favoris' }}
+    </button>
+  </div>
+</article>

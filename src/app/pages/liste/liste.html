@@ -1,1 +1,22 @@
-<h1>Événements</h1>
+<header class="entete-liste">
+  <div>
+    <h1>Événements des clubs</h1>
+    <p>Trouvez votre prochain atelier, conférence, compétition ou sortie.</p>
+  </div>
+  <p class="favoris" aria-live="polite">
+    <span aria-hidden="true">♥</span>
+    {{ service.nombreDeFavoris() }} {{ service.nombreDeFavoris() > 1 ? 'favoris' : 'favori' }}
+  </p>
+</header>
+
+<div class="grille">
+  @for (evenement of service.evenements(); track evenement.id) {
+    <app-carte-evenement
+      [evenement]="evenement"
+      [estFavori]="service.estFavori(evenement.id)"
+      (favoriClique)="service.basculerFavori($event)"
+    />
+  } @empty {
+    <p class="vide">Aucun événement ne correspond à votre recherche</p>
+  }
+</div>

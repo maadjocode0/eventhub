@@ -1,4 +1,4 @@
-import { Service, signal } from '@angular/core';
+import { computed, Service, signal } from '@angular/core';
 
 import { EVENEMENTS_INITIAUX } from '../donnees/evenements';
 import { Evenement } from '../modeles/evenement';
@@ -10,6 +10,10 @@ export type NouvelEvenement = Omit<Evenement, 'id' | 'placesReservees'>;
 export class Evenements {
   private readonly _evenements = signal<Evenement[]>(EVENEMENTS_INITIAUX);
   readonly evenements = this._evenements.asReadonly();
+
+  // Ids des événements favoris.
+  private readonly _favoris = signal<number[]>([]);
+  readonly nombreDeFavoris = computed(() => this._favoris().length);
 
   trouverParId(id: number): Evenement | undefined {
     return this._evenements().find((e) => e.id === id);
@@ -45,6 +49,17 @@ export class Evenements {
       liste.map((e) =>
         e.id === id ? { ...e, placesReservees: e.placesReservees + variation } : e,
       ),
+    );
+  }
+
+  estFavori(id: number): boolean {
+    return this._favoris().includes(id);
+  }
+
+  // Ajoute l'id s'il est absent, le retire s'il est déjà présent.
+  basculerFavori(id: number): void {
+    this._favoris.update((ids) =>
+      ids.includes(id) ? ids.filter((favori) => favori !== id) : [...ids, id],
     );
   }
 }
