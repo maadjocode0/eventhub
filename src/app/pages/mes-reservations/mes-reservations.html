@@ -1,2 +1,42 @@
 <h1>Mes réservations</h1>
-<p>Page en construction.</p>
+
+@if (titreAnnule()) {
+  <p class="annulation" role="status">
+    Votre réservation pour « {{ titreAnnule() }} » est annulée. Les places sont de nouveau libres.
+  </p>
+}
+
+<ul>
+  @for (reservation of reservations.mesReservations(); track reservation.id) {
+    <!-- La réservation ne contient que l'id de l'événement : on retrouve l'événement avec le service. -->
+    @if (evenements.trouverParId(reservation.evenementId); as evenement) {
+      <li>
+        <div class="evenement">
+          <h2>
+            <a [routerLink]="['/evenements', evenement.id]">{{ evenement.titre }}</a>
+          </h2>
+          <p>{{ evenement.date | date: 'EEE d MMM y, HH:mm' }}</p>
+        </div>
+        <p class="places">
+          {{ reservation.nbPlaces }} {{ reservation.nbPlaces > 1 ? 'places' : 'place' }}
+        </p>
+        <p class="reservee">
+          Réservé le {{ reservation.dateReservation | date: 'd MMM y, HH:mm' }}
+        </p>
+        <button
+          type="button"
+          [attr.aria-label]="'Annuler la réservation pour ' + evenement.titre"
+          (click)="annuler(reservation.id, evenement.titre)"
+        >
+          Annuler
+        </button>
+      </li>
+    }
+  } @empty {
+    <li class="vide">
+      <h2>Aucune réservation pour le moment</h2>
+      <p>Choisissez un événement et réservez vos places en quelques secondes.</p>
+      <a class="bouton" routerLink="/evenements">Découvrir les événements</a>
+    </li>
+  }
+</ul>
