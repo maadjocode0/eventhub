@@ -28,7 +28,9 @@ export class Reservation implements OnInit {
   protected readonly estDejaInscrit = computed(() => this.reservations.estDejaInscrit(this.id()));
 
   protected readonly placesMax = PLACES_MAX_PAR_RESERVATION;
-  protected readonly estConfirmee = signal(false);
+  // Id de l'événement qui vient d'être réservé. On garde l'id et non un simple booléen, car
+  // Angular réutilise cette page si on passe d'un événement à un autre.
+  protected readonly idConfirme = signal<number | null>(null);
   protected readonly estRefusee = signal(false);
 
   protected readonly formulaire = new FormGroup({
@@ -74,7 +76,9 @@ export class Reservation implements OnInit {
 
     const { nomComplet, telephone, nbPlaces } = this.formulaire.getRawValue();
     const reussie = this.reservations.reserver(this.id(), nbPlaces, nomComplet.trim(), telephone);
-    this.estConfirmee.set(reussie);
+    if (reussie) {
+      this.idConfirme.set(this.id());
+    }
     this.estRefusee.set(!reussie);
   }
 }

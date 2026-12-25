@@ -1,7 +1,7 @@
 <section class="panneau">
   @if (evenement(); as evenement) {
     <!-- La confirmation passe en premier : après la réservation, l'utilisateur est aussi « déjà inscrit ». -->
-    @if (estConfirmee()) {
+    @if (idConfirme() === evenement.id) {
       @let places = formulaire.controls.nbPlaces.value;
       <div class="message" role="status">
         <h1>Réservation confirmée</h1>
