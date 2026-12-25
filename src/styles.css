@@ -1,1 +1,51 @@
-/* You can add global styles to this file, and also import other style files */
+/* Styles globaux : variables de la charte graphique et règles communes à toutes les pages. */
+
+:root {
+  --primaire: #6c5ce7;
+  --secondaire: #4834d4;
+  --fond: #f7f8fc;
+  --surface: #ffffff;
+  --texte: #20243a;
+  --texte-discret: #858ba3;
+  --succes: #00b894;
+  --avertissement: #fdcb6e;
+  --danger: #ff7675;
+
+  --rayon: 14px;
+  --ombre: 0 4px 18px rgb(32 36 58 / 8%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.bouton {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border: none;
+  border-radius: 10px;
+  background: var(--primaire);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.bouton:hover {
+  background: var(--secondaire);
+}
+
+.bouton:focus-visible {
+  outline: 3px solid var(--secondaire);
+  outline-offset: 3px;
+}
