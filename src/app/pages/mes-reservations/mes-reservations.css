@@ -60,6 +60,11 @@ h2 a:hover {
   font-weight: 600;
 }
 
+.termine {
+  color: var(--texte-secondaire);
+  font-weight: 600;
+}
+
 button {
   padding: 0.5rem 1rem;
   border: 1px solid #d98a87;

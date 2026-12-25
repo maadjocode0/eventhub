@@ -1,4 +1,4 @@
-import { computed, inject, Service, signal } from '@angular/core';
+import { computed, effect, inject, Service, signal } from '@angular/core';
 
 import { Reservation } from '../modeles/reservation';
 import { Evenements } from './evenements';
@@ -6,12 +6,25 @@ import { Session } from './session';
 
 export const PLACES_MAX_PAR_RESERVATION = 4;
 
+const CLE_STOCKAGE = 'eventhub.reservations';
+
+// Relit les réservations sauvegardées, ou renvoie une liste vide à la première visite.
+function chargerReservations(): Reservation[] {
+  const texte = localStorage.getItem(CLE_STOCKAGE);
+  if (!texte) {
+    return [];
+  }
+  // En JSON, une date devient du texte : il faut recréer l'objet Date.
+  const reservations: Reservation[] = JSON.parse(texte);
+  return reservations.map((r) => ({ ...r, dateReservation: new Date(r.dateReservation) }));
+}
+
 @Service()
 export class Reservations {
   private readonly evenements = inject(Evenements);
   private readonly session = inject(Session);
 
-  private readonly _reservations = signal<Reservation[]>([]);
+  private readonly _reservations = signal<Reservation[]>(chargerReservations());
   readonly reservations = this._reservations.asReadonly();
 
   // Recalculés automatiquement quand les réservations ou l'utilisateur changent.
@@ -20,6 +33,11 @@ export class Reservations {
     return this._reservations().filter((r) => r.email === email);
   });
   readonly nombreDeMesReservations = computed(() => this.mesReservations().length);
+
+  constructor() {
+    // Sauvegarde automatique à chaque changement des réservations.
+    effect(() => localStorage.setItem(CLE_STOCKAGE, JSON.stringify(this._reservations())));
+  }
 
   estDejaInscrit(evenementId: number): boolean {
     return this.mesReservations().some((r) => r.evenementId === evenementId);
@@ -63,6 +81,12 @@ export class Reservations {
     }
     this._reservations.update((liste) => liste.filter((r) => r.id !== id));
     this.evenements.modifierPlacesReservees(reservation.evenementId, -reservation.nbPlaces);
+  }
+
+  // Supprime toutes les réservations et remet les événements de départ.
+  reinitialiser(): void {
+    this._reservations.set([]);
+    this.evenements.reinitialiser();
   }
 
   private nbPlacesValide(nbPlaces: number, placesRestantes: number): boolean {

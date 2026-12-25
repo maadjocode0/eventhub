@@ -14,3 +14,22 @@ footer {
 p {
   margin: 0;
 }
+
+button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--texte-secondaire);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+button:hover {
+  color: var(--texte);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--primaire);
+  outline-offset: 2px;
+}

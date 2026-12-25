@@ -23,13 +23,17 @@
         <p class="reservee">
           Réservé le {{ reservation.dateReservation | date: 'd MMM y, HH:mm' }}
         </p>
-        <button
-          type="button"
-          [attr.aria-label]="'Annuler la réservation pour ' + evenement.titre"
-          (click)="annuler(reservation.id, evenement.titre)"
-        >
-          Annuler
-        </button>
+        @if (evenements.estTermine(evenement)) {
+          <p class="termine">Terminé</p>
+        } @else {
+          <button
+            type="button"
+            [attr.aria-label]="'Annuler la réservation pour ' + evenement.titre"
+            (click)="annuler(reservation.id, evenement.titre)"
+          >
+            Annuler
+          </button>
+        }
       </li>
     }
   } @empty {

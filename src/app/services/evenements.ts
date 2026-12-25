@@ -1,4 +1,4 @@
-import { computed, Service, signal } from '@angular/core';
+import { computed, effect, Service, signal } from '@angular/core';
 
 import { EVENEMENTS_INITIAUX } from '../donnees/evenements';
 import { Evenement } from '../modeles/evenement';
@@ -6,14 +6,32 @@ import { Evenement } from '../modeles/evenement';
 // Données saisies par l'organisateur : le service ajoute lui-même l'id et placesReservees.
 export type NouvelEvenement = Omit<Evenement, 'id' | 'placesReservees'>;
 
+const CLE_STOCKAGE = 'eventhub.evenements';
+
+// Relit les événements sauvegardés, ou renvoie le jeu de données initial à la première visite.
+function chargerEvenements(): Evenement[] {
+  const texte = localStorage.getItem(CLE_STOCKAGE);
+  if (!texte) {
+    return EVENEMENTS_INITIAUX;
+  }
+  // En JSON, une date devient du texte : il faut recréer l'objet Date.
+  const evenements: Evenement[] = JSON.parse(texte);
+  return evenements.map((e) => ({ ...e, date: new Date(e.date) }));
+}
+
 @Service()
 export class Evenements {
-  private readonly _evenements = signal<Evenement[]>(EVENEMENTS_INITIAUX);
+  private readonly _evenements = signal<Evenement[]>(chargerEvenements());
   readonly evenements = this._evenements.asReadonly();
 
   // Ids des événements favoris.
   private readonly _favoris = signal<number[]>([]);
   readonly nombreDeFavoris = computed(() => this._favoris().length);
+
+  constructor() {
+    // effect() se relance à chaque changement du signal : la sauvegarde est automatique.
+    effect(() => localStorage.setItem(CLE_STOCKAGE, JSON.stringify(this._evenements())));
+  }
 
   trouverParId(id: number): Evenement | undefined {
     return this._evenements().find((e) => e.id === id);
@@ -55,6 +73,12 @@ export class Evenements {
         e.id === id ? { ...e, placesReservees: e.placesReservees + variation } : e,
       ),
     );
+  }
+
+  // Remet le jeu de données initial et oublie les favoris.
+  reinitialiser(): void {
+    this._evenements.set(EVENEMENTS_INITIAUX);
+    this._favoris.set([]);
   }
 
   estFavori(id: number): boolean {
