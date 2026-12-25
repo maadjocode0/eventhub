@@ -9,8 +9,44 @@
   </p>
 </header>
 
+<div class="filtres" role="search">
+  <div class="champ">
+    <label for="recherche">Rechercher</label>
+    <input
+      id="recherche"
+      type="search"
+      placeholder="Titre ou club"
+      autocomplete="off"
+      [(ngModel)]="recherche"
+    />
+  </div>
+  <div class="champ">
+    <label for="categorie">Catégorie</label>
+    <select id="categorie" [(ngModel)]="categorie">
+      <option value="toutes">Toutes</option>
+      <option value="atelier">Atelier</option>
+      <option value="conference">Conférence</option>
+      <option value="competition">Compétition</option>
+      <option value="sortie">Sortie</option>
+    </select>
+  </div>
+  <div class="champ">
+    <label for="tri">Trier par</label>
+    <select id="tri" [(ngModel)]="tri">
+      <option value="date-croissante">Date croissante</option>
+      <option value="date-decroissante">Date décroissante</option>
+      <option value="places">Places restantes</option>
+    </select>
+  </div>
+</div>
+
 <div class="grille">
-  @for (evenement of service.evenements(); track evenement.id) {
+  @for (
+    evenement of service.evenements()
+      | filtreEvenements: recherche() : categorie()
+      | triEvenements: tri();
+    track evenement.id
+  ) {
     <app-carte-evenement
       [evenement]="evenement"
       [estFavori]="service.estFavori(evenement.id)"

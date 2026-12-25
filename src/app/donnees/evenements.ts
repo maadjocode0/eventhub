@@ -14,7 +14,7 @@ export const EVENEMENTS_INITIAUX: Evenement[] = [
     id: 1,
     titre: 'Initiation à Arduino',
     description:
-      'Découvrez les bases de l’électronique en montant votre premier circuit : une LED, un capteur et un petit programme. Le matériel est fourni par le club.',
+      "Découvrez les bases de l'électronique en montant votre premier circuit : une LED, un capteur et un petit programme. Le matériel est fourni par le club.",
     categorie: 'atelier',
     club: 'Club Robotique',
     date: dansJours(6, 14),
@@ -40,13 +40,13 @@ export const EVENEMENTS_INITIAUX: Evenement[] = [
   {
     // Cas imposé : une seule place restante.
     id: 3,
-    titre: 'Randonnée au parc d’Ichkeul',
+    titre: "Randonnée au parc d'Ichkeul",
     description:
       'Une journée de marche autour du lac Ichkeul pour observer les oiseaux migrateurs. Le transport et le déjeuner sont compris dans le prix.',
     categorie: 'sortie',
     club: 'Club Sport',
     date: dansJours(16, 7, 30),
-    lieu: 'Départ devant l’ISET Radès',
+    lieu: "Départ devant l'ISET Radès",
     capacite: 30,
     placesReservees: 29,
     gratuit: false,
@@ -81,9 +81,9 @@ export const EVENEMENTS_INITIAUX: Evenement[] = [
   },
   {
     id: 6,
-    titre: 'L’intelligence artificielle au quotidien',
+    titre: "L'intelligence artificielle au quotidien",
     description:
-      'Une conférence accessible à tous pour comprendre ce que l’intelligence artificielle sait faire, ses limites et son effet sur les métiers du développement.',
+      "Une conférence accessible à tous pour comprendre ce que l'intelligence artificielle sait faire, ses limites et son effet sur les métiers du développement.",
     categorie: 'conference',
     club: 'Club Informatique',
     date: dansJours(13, 15),
@@ -96,7 +96,7 @@ export const EVENEMENTS_INITIAUX: Evenement[] = [
     id: 7,
     titre: 'Tournoi de football à 5',
     description:
-      'Un tournoi amical entre les départements, avec phase de poules puis élimination directe. Prévoyez une tenue de sport et une bouteille d’eau.',
+      "Un tournoi amical entre les départements, avec phase de poules puis élimination directe. Prévoyez une tenue de sport et une bouteille d'eau.",
     categorie: 'competition',
     club: 'Club Sport',
     date: dansJours(25, 9, 30),

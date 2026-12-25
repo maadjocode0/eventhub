@@ -26,6 +26,23 @@ h1 {
   font-weight: 600;
 }
 
+.filtres {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  padding: 1.25rem;
+  border-radius: var(--rayon);
+  background: var(--surface);
+  box-shadow: var(--ombre);
+}
+
+@media (max-width: 640px) {
+  .filtres {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Autant de colonnes que la largeur le permet, sans media query. */
 .grille {
   display: grid;

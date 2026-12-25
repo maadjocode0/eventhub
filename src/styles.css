@@ -35,6 +35,39 @@ body {
   line-height: 1.5;
 }
 
+/* Un champ = une étiquette au-dessus de sa zone de saisie. */
+.champ {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.champ label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.champ input,
+.champ select,
+.champ textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #8f95ad;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--texte);
+  font: inherit;
+}
+
+.champ input::placeholder {
+  color: var(--texte-secondaire);
+}
+
+.champ :is(input, select, textarea):focus-visible {
+  border-color: var(--primaire);
+  outline: 3px solid #d5cffc;
+}
+
 .bouton {
   display: inline-block;
   padding: 0.7rem 1.4rem;
