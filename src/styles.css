@@ -68,6 +68,26 @@ body {
   outline: 3px solid #d5cffc;
 }
 
+/* ng-invalid et ng-touched sont ajoutées par Angular sur les champs des formulaires réactifs. */
+.champ .ng-invalid.ng-touched {
+  border-color: #b3261e;
+}
+
+.erreur {
+  margin: 0;
+  color: #b3261e;
+  font-size: 0.88rem;
+}
+
+.alerte {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: #ffe4e3;
+  color: #8c1d18;
+  font-weight: 600;
+}
+
 .bouton {
   display: inline-block;
   padding: 0.7rem 1.4rem;

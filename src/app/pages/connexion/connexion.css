@@ -1,0 +1,41 @@
+.connexion {
+  max-width: 440px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: var(--rayon);
+  background: var(--surface);
+  box-shadow: var(--ombre);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.7rem;
+}
+
+.aide {
+  margin: 0.3rem 0 1.5rem;
+  color: var(--texte-secondaire);
+}
+
+form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.demo {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--bordure);
+  color: var(--texte-secondaire);
+  font-size: 0.9rem;
+}
+
+.demo h2 {
+  margin: 0 0 0.4rem;
+  color: var(--texte);
+  font-size: 0.95rem;
+}
+
+.demo p {
+  margin: 0;
+}

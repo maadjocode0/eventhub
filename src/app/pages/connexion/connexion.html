@@ -1,0 +1,48 @@
+<section class="connexion">
+  <h1>Connexion</h1>
+  @if (retour()) {
+    <p class="aide">Connectez-vous pour accéder à la page demandée.</p>
+  } @else {
+    <p class="aide">Connectez-vous pour réserver vos places.</p>
+  }
+
+  <form [formGroup]="formulaire" (ngSubmit)="seConnecter()">
+    @let email = formulaire.controls.email;
+    @let motDePasse = formulaire.controls.motDePasse;
+
+    <div class="champ">
+      <label for="email">Adresse e-mail</label>
+      <input id="email" type="email" autocomplete="username" formControlName="email" />
+      @if (email.touched && email.hasError('required')) {
+        <p class="erreur">L'adresse e-mail est obligatoire.</p>
+      } @else if (email.touched && email.hasError('email')) {
+        <p class="erreur">Saisissez une adresse e-mail valide, par exemple nom&#64;iset.tn.</p>
+      }
+    </div>
+
+    <div class="champ">
+      <label for="mot-de-passe">Mot de passe</label>
+      <input
+        id="mot-de-passe"
+        type="password"
+        autocomplete="current-password"
+        formControlName="motDePasse"
+      />
+      @if (motDePasse.touched && motDePasse.hasError('required')) {
+        <p class="erreur">Le mot de passe est obligatoire.</p>
+      }
+    </div>
+
+    @if (identifiantsIncorrects()) {
+      <p class="alerte" role="alert">Adresse e-mail ou mot de passe incorrect.</p>
+    }
+
+    <button type="submit" class="bouton">Se connecter</button>
+  </form>
+
+  <div class="demo">
+    <h2>Comptes de démonstration</h2>
+    <p>Étudiant : etudiant&#64;iset.tn / etudiant123</p>
+    <p>Organisateur : club&#64;iset.tn / club123</p>
+  </div>
+</section>
