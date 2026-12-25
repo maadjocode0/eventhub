@@ -1,0 +1,29 @@
+<header>
+  <div class="contenu">
+    <a class="logo" routerLink="/evenements">Event<span>Hub</span></a>
+
+    <nav aria-label="Navigation principale">
+      <a routerLink="/evenements" routerLinkActive="actif" ariaCurrentWhenActive="page">
+        Événements
+      </a>
+      <a routerLink="/mes-reservations" routerLinkActive="actif" ariaCurrentWhenActive="page">
+        Mes réservations
+        <span class="compteur">{{ reservations.nombreDeMesReservations() }}</span>
+      </a>
+      @if (session.role() === 'organisateur') {
+        <a routerLink="/organisateur/nouveau" routerLinkActive="actif" ariaCurrentWhenActive="page">
+          Nouvel événement
+        </a>
+      }
+    </nav>
+
+    <div class="compte">
+      @if (session.utilisateur(); as utilisateur) {
+        <span class="nom">{{ utilisateur.nom }}</span>
+        <button type="button" (click)="deconnecter()">Déconnexion</button>
+      } @else {
+        <a class="bouton" routerLink="/connexion">Connexion</a>
+      }
+    </div>
+  </div>
+</header>

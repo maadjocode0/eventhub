@@ -1,0 +1,146 @@
+header {
+  border-bottom: 1px solid var(--bordure);
+  background: var(--surface);
+}
+
+.contenu {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  max-width: 1200px;
+  min-height: 4.25rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.logo {
+  color: var(--texte);
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--primaire);
+}
+
+nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+nav a {
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  color: var(--texte-secondaire);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+nav a:hover {
+  background: var(--fond);
+  color: var(--texte);
+}
+
+nav a.actif {
+  background: #ece9ff;
+  color: var(--secondaire);
+}
+
+.compteur {
+  display: inline-block;
+  min-width: 1.4rem;
+  margin-left: 0.25rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--primaire);
+  color: white;
+  font-size: 0.8rem;
+  line-height: 1.4rem;
+  text-align: center;
+}
+
+.compte {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
+}
+
+.nom {
+  font-weight: 600;
+}
+
+.compte .bouton {
+  padding: 0.5rem 1.1rem;
+}
+
+.compte button {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--texte);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.compte button:hover {
+  border-color: var(--primaire);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--primaire);
+  outline-offset: 2px;
+}
+
+/* Tablette et mobile : la navigation passe sur une deuxième ligne. */
+@media (max-width: 860px) {
+  .contenu {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    padding-block: 0.75rem;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    order: 3;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .contenu {
+    column-gap: 0.5rem;
+  }
+
+  nav {
+    gap: 0;
+    margin-inline: -0.4rem;
+  }
+
+  nav a {
+    padding: 0.4rem;
+    font-size: 0.85rem;
+  }
+
+  .compteur {
+    margin-left: 0;
+  }
+
+  .compte {
+    gap: 0.6rem;
+  }
+
+  .compte button {
+    padding: 0.35rem 0.6rem;
+  }
+
+  .compte button,
+  .nom {
+    font-size: 0.82rem;
+  }
+}

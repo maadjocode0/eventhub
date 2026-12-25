@@ -1,3 +1,12 @@
+<app-en-tete />
+
 <main>
   <router-outlet />
 </main>
+
+<!-- Le code du pied de page est téléchargé quand le bloc @placeholder devient visible à l'écran. -->
+@defer (on viewport) {
+  <app-pied-page />
+} @placeholder {
+  <div class="attente-pied"></div>
+}

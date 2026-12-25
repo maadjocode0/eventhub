@@ -1,5 +1,19 @@
+/* Colonne d'au moins la hauteur de l'écran : le pied de page reste en bas. */
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 main {
+  flex: 1;
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 2rem 1.25rem;
+  padding: 2.5rem 1.25rem;
+}
+
+/* Réserve la hauteur du pied de page pour éviter un saut à l'affichage. */
+.attente-pied {
+  min-height: 4.5rem;
 }
