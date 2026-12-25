@@ -176,3 +176,24 @@ body {
     padding: 1.5rem 1.25rem;
   }
 }
+
+/* Écran tactile : boutons et liens de menu assez hauts pour le doigt. */
+@media (pointer: coarse) {
+  button,
+  nav a {
+    min-height: 2.75rem;
+  }
+
+  nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+}
+
+/* Respecte le réglage « réduire les animations » de l'appareil. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
