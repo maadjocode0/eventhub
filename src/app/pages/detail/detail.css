@@ -1,0 +1,141 @@
+.retour {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  color: var(--secondaire);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.retour:hover {
+  text-decoration: underline;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.presentation,
+.infos,
+.absent {
+  padding: 2rem;
+  border-radius: var(--rayon);
+  background: var(--surface);
+  box-shadow: var(--ombre);
+}
+
+h1 {
+  margin: 0.9rem 0 0;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.club {
+  margin: 0.4rem 0 0;
+  color: var(--texte-secondaire);
+}
+
+h2 {
+  margin: 1.75rem 0 0.4rem;
+  font-size: 1.1rem;
+}
+
+.description {
+  max-width: 65ch;
+  margin: 0;
+}
+
+dl {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+}
+
+dt {
+  color: var(--texte-secondaire);
+  font-size: 0.85rem;
+}
+
+dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Première lettre en majuscule : « jeudi » devient « Jeudi ». */
+dd::first-letter {
+  text-transform: uppercase;
+}
+
+.remplissage {
+  margin: 1.5rem 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--bordure);
+}
+
+.remplissage p {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+}
+
+.barre {
+  height: 10px;
+  margin: 0.5rem 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--bordure);
+}
+
+.barre div {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primaire);
+}
+
+.remplissage .legende {
+  color: var(--texte-secondaire);
+  font-size: 0.85rem;
+}
+
+.infos .bouton {
+  display: block;
+  text-align: center;
+}
+
+.statut {
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: 10px;
+  background: var(--fond);
+  font-weight: 600;
+  text-align: center;
+}
+
+.statut.inscrit {
+  background: #d9f5ee;
+  color: #00614c;
+}
+
+.absent {
+  max-width: 520px;
+  margin: 8vh auto;
+  text-align: center;
+}
+
+.absent h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+@media (max-width: 860px) {
+  .detail {
+    grid-template-columns: 1fr;
+  }
+
+  .presentation,
+  .infos {
+    padding: 1.5rem;
+  }
+}

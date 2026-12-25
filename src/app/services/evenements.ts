@@ -23,6 +23,11 @@ export class Evenements {
     return evenement.capacite - evenement.placesReservees;
   }
 
+  // Pourcentage de places réservées, arrondi à l'entier.
+  tauxRemplissage(evenement: Evenement): number {
+    return Math.round((evenement.placesReservees / evenement.capacite) * 100);
+  }
+
   estComplet(evenement: Evenement): boolean {
     return this.placesRestantes(evenement) <= 0;
   }

@@ -1,0 +1,65 @@
+@if (evenement(); as evenement) {
+  @let taux = service.tauxRemplissage(evenement);
+
+  <a class="retour" routerLink="/evenements">← Tous les événements</a>
+
+  <article class="detail">
+    <div class="presentation">
+      <app-badge-categorie [categorie]="evenement.categorie" />
+      <h1>{{ evenement.titre }}</h1>
+      <p class="club">Organisateur : {{ evenement.club }}</p>
+      <h2>À propos</h2>
+      <p class="description">{{ evenement.description }}</p>
+    </div>
+
+    <aside class="infos">
+      <dl>
+        <div>
+          <dt>Date</dt>
+          <dd>{{ evenement.date | date: 'EEEE d MMMM y, HH:mm' }}</dd>
+        </div>
+        <div>
+          <dt>Lieu</dt>
+          <dd>{{ evenement.lieu }}</dd>
+        </div>
+        <div>
+          <dt>Tarif</dt>
+          <dd>{{ evenement.gratuit ? 'Gratuit' : 'Payant' }}</dd>
+        </div>
+        <div>
+          <dt>Capacité</dt>
+          <dd>{{ evenement.capacite }} places</dd>
+        </div>
+      </dl>
+
+      <div class="remplissage">
+        <p>
+          <strong>{{ service.placesRestantes(evenement) | etatPlaces }}</strong>
+          <span>{{ taux }} %</span>
+        </p>
+        <div class="barre" aria-hidden="true">
+          <div [style.width.%]="taux"></div>
+        </div>
+        <p class="legende">
+          {{ evenement.placesReservees }} places réservées sur {{ evenement.capacite }}
+        </p>
+      </div>
+
+      @if (service.estTermine(evenement)) {
+        <p class="statut">Cet événement est terminé.</p>
+      } @else if (estDejaInscrit()) {
+        <p class="statut inscrit">Vous êtes déjà inscrit</p>
+      } @else if (service.estComplet(evenement)) {
+        <p class="statut">Toutes les places sont réservées.</p>
+      } @else {
+        <a class="bouton" [routerLink]="['/evenements', evenement.id, 'reserver']">Réserver</a>
+      }
+    </aside>
+  </article>
+} @else {
+  <section class="absent">
+    <h1>Événement introuvable</h1>
+    <p>Il a peut-être été supprimé, ou l'adresse est incorrecte.</p>
+    <a class="bouton" routerLink="/evenements">Retour à la liste</a>
+  </section>
+}
