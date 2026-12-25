@@ -1,0 +1,75 @@
+import { computed, inject, Service, signal } from '@angular/core';
+
+import { Reservation } from '../modeles/reservation';
+import { Evenements } from './evenements';
+import { Session } from './session';
+
+export const PLACES_MAX_PAR_RESERVATION = 4;
+
+@Service()
+export class Reservations {
+  private readonly evenements = inject(Evenements);
+  private readonly session = inject(Session);
+
+  private readonly _reservations = signal<Reservation[]>([]);
+  readonly reservations = this._reservations.asReadonly();
+
+  // Recalculés automatiquement quand les réservations ou l'utilisateur changent.
+  readonly mesReservations = computed(() => {
+    const email = this.session.utilisateur()?.email;
+    return this._reservations().filter((r) => r.email === email);
+  });
+  readonly nombreDeMesReservations = computed(() => this.mesReservations().length);
+
+  estDejaInscrit(evenementId: number): boolean {
+    return this.mesReservations().some((r) => r.evenementId === evenementId);
+  }
+
+  // Renvoie true si la réservation est enregistrée, false si une règle est violée.
+  reserver(evenementId: number, nbPlaces: number, telephone: string): boolean {
+    const utilisateur = this.session.utilisateur();
+    const evenement = this.evenements.trouverParId(evenementId);
+
+    if (!utilisateur || !evenement) {
+      return false;
+    }
+    if (this.evenements.estTermine(evenement) || this.estDejaInscrit(evenementId)) {
+      return false;
+    }
+    if (!this.nbPlacesValide(nbPlaces, this.evenements.placesRestantes(evenement))) {
+      return false;
+    }
+
+    const ids = this._reservations().map((r) => r.id);
+    const nouvelle: Reservation = {
+      id: Math.max(0, ...ids) + 1,
+      evenementId,
+      email: utilisateur.email,
+      nbPlaces,
+      telephone,
+      dateReservation: new Date(),
+    };
+    this._reservations.update((liste) => [...liste, nouvelle]);
+    this.evenements.modifierPlacesReservees(evenementId, nbPlaces);
+    return true;
+  }
+
+  // Un utilisateur ne peut annuler que ses propres réservations.
+  annuler(id: number): void {
+    const reservation = this.mesReservations().find((r) => r.id === id);
+    if (!reservation) {
+      return;
+    }
+    this._reservations.update((liste) => liste.filter((r) => r.id !== id));
+    this.evenements.modifierPlacesReservees(reservation.evenementId, -reservation.nbPlaces);
+  }
+
+  private nbPlacesValide(nbPlaces: number, placesRestantes: number): boolean {
+    return (
+      Number.isInteger(nbPlaces) &&
+      nbPlaces >= 1 &&
+      nbPlaces <= PLACES_MAX_PAR_RESERVATION &&
+      nbPlaces <= placesRestantes
+    );
+  }
+}
