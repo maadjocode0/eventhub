@@ -104,12 +104,17 @@ dl div {
 }
 
 dt {
-  flex: 0 0 2.75rem;
+  flex: 0 0 3.25rem;
   color: var(--texte-secondaire);
 }
 
 dd {
   margin: 0;
+}
+
+.complet {
+  color: #b3261e;
+  font-weight: 600;
 }
 
 .bas {

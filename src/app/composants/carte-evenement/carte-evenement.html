@@ -29,6 +29,12 @@
       <dt>Lieu</dt>
       <dd>{{ evenement().lieu }}</dd>
     </div>
+    @if (!estTermine()) {
+      <div>
+        <dt>Places</dt>
+        <dd [class.complet]="places() === 0">{{ places() | etatPlaces }}</dd>
+      </div>
+    }
   </dl>
 
   <div class="bas">
