@@ -1,0 +1,21 @@
+.panneau {
+  max-width: 680px;
+}
+
+.aide {
+  margin: 0.3rem 0 1.5rem;
+  color: var(--texte-secondaire);
+}
+
+.ligne {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 1.1rem;
+}
+
+@media (max-width: 560px) {
+  .ligne {
+    grid-template-columns: 1fr;
+  }
+}
