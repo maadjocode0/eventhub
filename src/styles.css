@@ -68,6 +68,29 @@ body {
   outline: 3px solid #d5cffc;
 }
 
+.champ textarea {
+  resize: vertical;
+}
+
+/* Case à cocher suivie de son étiquette. */
+.case {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+}
+
+.case input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--primaire);
+}
+
+.case .erreur {
+  flex-basis: 100%;
+}
+
 /* ng-invalid et ng-touched sont ajoutées par Angular sur les champs des formulaires réactifs. */
 .champ .ng-invalid.ng-touched {
   border-color: #b3261e;
@@ -106,7 +129,50 @@ body {
   background: var(--secondaire);
 }
 
+.bouton:disabled {
+  background: #d5d8e3;
+  color: var(--texte-secondaire);
+  cursor: not-allowed;
+}
+
 .bouton:focus-visible {
   outline: 3px solid var(--secondaire);
   outline-offset: 3px;
+}
+
+/* Panneau blanc centré, utilisé par les pages de formulaire. */
+.panneau {
+  margin: 0 auto;
+  padding: 2rem;
+  border-radius: var(--rayon);
+  background: var(--surface);
+  box-shadow: var(--ombre);
+}
+
+.panneau h1 {
+  margin: 0;
+  font-size: 1.7rem;
+}
+
+.panneau form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.lien {
+  color: var(--secondaire);
+  font-weight: 600;
+}
+
+@media (max-width: 560px) {
+  .panneau {
+    padding: 1.5rem 1.25rem;
+  }
 }

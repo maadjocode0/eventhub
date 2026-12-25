@@ -26,7 +26,7 @@ export class Reservations {
   }
 
   // Renvoie true si la réservation est enregistrée, false si une règle est violée.
-  reserver(evenementId: number, nbPlaces: number, telephone: string): boolean {
+  reserver(evenementId: number, nbPlaces: number, nomComplet: string, telephone: string): boolean {
     const utilisateur = this.session.utilisateur();
     const evenement = this.evenements.trouverParId(evenementId);
 
@@ -45,6 +45,7 @@ export class Reservations {
       id: Math.max(0, ...ids) + 1,
       evenementId,
       email: utilisateur.email,
+      nomComplet,
       nbPlaces,
       telephone,
       dateReservation: new Date(),
